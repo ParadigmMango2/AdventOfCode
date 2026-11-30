@@ -8,6 +8,21 @@
 #include <scn/scan.h>
 
 
+class Instruction {
+ public:
+  Instruction(const int& a, const int& b) : a(a), b(b) {}
+  ~Instruction() = default;
+
+  long Calculate() const {
+    return static_cast<long>(a) * b;
+  }
+
+ private:
+  int a;
+  int b;
+};
+
+
 std::vector<std::string> ParseLines() {
   std::ifstream file("input/real.txt");
   std::vector<std::string> lines;
@@ -46,9 +61,14 @@ std::vector<std::pair<int, int>> ParsePart1() {
 void Part1() {
   auto mul_pairs = ParsePart1();
 
-  long total = 0;
+  std::vector<std::unique_ptr<Instruction>> instructions;
   for (auto mul_pair : mul_pairs) {
-    total += mul_pair.first * mul_pair.second;
+    instructions.push_back(std::make_unique<Instruction>(mul_pair.first, mul_pair.second));
+  }
+
+  long total = 0;
+  for (auto const& instruction_ptr : instructions) {
+    total += instruction_ptr->Calculate();
   }
 
   std::cout << "Part 1: " << total << std::endl;
@@ -107,7 +127,6 @@ void Part2() {
   }
 
   // calculate mul values
-
   long total = 0;
   for (auto mul_pair : mul_pairs) {
     total += mul_pair.first * mul_pair.second;
