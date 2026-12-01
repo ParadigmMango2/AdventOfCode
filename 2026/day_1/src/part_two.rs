@@ -14,7 +14,7 @@ pub fn solve(input: String) {
 
     let bottom_three = counts[0].0 * counts[1].0 * counts[2].0;
 
-    println!("Part one: {bottom_three}");
+    println!("Part two: {bottom_three}");
 }
 
 fn parse(input: String) -> Vec<i32> {
